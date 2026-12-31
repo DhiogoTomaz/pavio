@@ -1,0 +1,6 @@
+/* gerado por ferramentas/gerar-sw.py: não edite à mão */
+const CACHE='pavio-dd69a154fecc',ARQS=["dados.js", "fontes/literata.woff2", "fontes/nunito.woff2", "icones/180.png", "icones/192.png", "icones/512.png", "icones/qr.svg", "icones/simbolo.svg", "img/determinado.webp", "img/feliz.webp", "img/orando.webp", "img/pensando.webp", "img/radiante.webp", "img/rindo.webp", "img/sono.webp", "img/surpreso.webp", "img/terno.webp", "img/triste.webp", "index.html", "manifest.webmanifest", "pavio.css", "pavio.js", "texto/1.json", "texto/2.json", "texto/3.json", "texto/4.json", "texto/5.json", "texto/6.json", "texto/7.json"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./',...ARQS].map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('pavio-')&&k!=CACHE).map(k=>caches.delete(k)))).then(()=>clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin||u.pathname.endsWith('.ics'))return;
+  e.respondWith(caches.open(CACHE).then(async c=>await c.match(e.request,{ignoreSearch:true})||(e.request.mode=='navigate'&&await c.match('./'))||fetch(e.request)))});
