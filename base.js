@@ -1,7 +1,7 @@
 "use strict";
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const L={},ORD=[]; BAIRROS.forEach(([b,cs],a)=>cs.forEach(([c,n,q,k,w])=>{L[c]={n,q,k,w,b,arq:a+1};ORD.push(c)}));
-const VERSAO='2.0.0', NT=ORD.slice(39), TOTAL=1189, PPM=200;
+const VERSAO='2.1.0', NT=ORD.slice(39), TOTAL=1189, PPM=200;
 const PLANOS={JOAO:['Começar por João','Conheça Jesus primeiro. Depois, o resto do Novo Testamento.',['JHN',...NT.filter(c=>c!='JHN')]],NT:['Novo Testamento','260 capítulos, de Mateus a Apocalipse.',NT],TUDO:['A Bíblia inteira','1.189 capítulos, de Gênesis a Apocalipse.',ORD]};
 const TEMPOS=[[2,'pavio curto'],[5,'no ponto'],[10,'pavio longo']];
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');

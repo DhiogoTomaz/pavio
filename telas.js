@@ -8,14 +8,14 @@ const versoHoje=()=>{const d=dia(hoje());return VERSOS[(Math.round((d-new Date(d
 const cab=(t,s,m,ex='')=>`<header class="cab"><div><h1>${t}</h1><p>${s}</p>${ex}</div>${m?`<img src="img/${m}.webp" alt="">`:''}</header>`;
 const linha=(at,t,s,ex='')=>`<button class="op ${ex}" ${at}><span class="x"><b>${t}</b>${s?`<small>${s}</small>`:''}</span>${ico('vai')}</button>`;
 
-T.hoje=()=>{const c=chama(),h=agora().getHours(),lido=S.dias[hoje()],p=proximo(),fa=fase(),noite=fa=='noite';
+T.hoje=()=>{const c=chama(),h=agora().getHours(),lido=S.dias[hoje()],p=proximo(),fa=fase();
   const[m,fala]=lido?(h>=20||h<5?['orando','Pode dormir. Eu fico aceso por aqui.']:['rindo','Hoje está aceso! Até amanhã.']):!c.lidos?['radiante','Vamos acender a primeira janela?']:c.brasa?['terno','Virei brasa, mas não apaguei. Vem?']:c.az==0?['determinado','O azeite acabou. Hoje conto com você.']:h>=21?['sono','Dois minutinhos antes de dormir?']:['feliz',h<12?'Bom dia! Quanto tempo você tem?':'Quanto tempo você tem hoje?'];
   const s0=mais(hoje(),-dia(hoje()).getDay()),sem=[...'DSTQQSS'].map((l,i)=>{const d=mais(s0,i),on=S.dias[d],az=c.cob[d],q=d==hoje();return`<div class="${q?'h':''}">${on?fogo():az?fogo('#8FA5FF','#E6ECFF'):fogo('#DBE0F4','#EEF1FB')}${l}</div>`}).join('');
   const part=S.meio[p.b+'.'+p.c],[vr,vt]=versoHoje(),[vb,vc,vv]=vr.split('.');
   const sug=c.lidos>=14&&(!S.copia||mais(S.copia,30)<=hoje())?linha('data-a="exportar"','Guarde uma cópia da sua cidade','Assim ela não se perde se você trocar de iPhone'):c.lidos>=1&&!S.lembrete?linha('data-f="lembrete"','Quer que eu te lembre?','Coloco um alarme diário no Calendário'):'';
-  return`<section class="ceu ${fa}">${noite?estrelas(34):''}<div class="astro"></div><div class="nuvens"><i></i><i></i></div>
+  return`<section class="ceu ${fa}"><img class="fundo" src="img/fundo-${fa}.webp" alt="">
    <div class="placar"><span class="selo">${fogo()}${pl(c.lidos,'dia aceso','dias acesos')}</span><button class="selo" data-f="azeite" aria-label="Azeite de reserva: ${c.az}">${gota}${c.az}</button></div>
-   <p class="balao" aria-live="polite">${fala}</p>${rua(p.b,noite)}<div class="chao"></div><button class="mov" data-a="cutuca" aria-label="Tocar no Pavio"><img src="img/${m}.webp" alt=""></button></section>
+   <p class="balao" aria-live="polite">${fala}</p><button class="mov" data-a="cutuca" aria-label="Tocar no Pavio"><img src="img/${m}.webp" alt=""></button></section>
   <div class="corpo sobe"><section class="cart alto">${lido?`<p class="ro">Feito por hoje</p><h2>Você leu ${pl(lido.m,'minuto','minutos')}</h2><p class="sub">A chama está garantida. Se quiser, o próximo é ${L[p.b].n} ${p.c}.</p><button class="bt cl" data-ler="${S.min}">Ler mais um pouco</button>`:
    `<p class="ro">${S.nome?esc(S.nome)+', sua leitura de hoje':'Sua leitura de hoje'}</p><h2>${L[p.b].n} ${p.c}</h2>${part?`<div class="fio ps"><i style="width:${part*100}%"></i></div><p class="sub">Você parou no versículo ${p.v}. Termine o capítulo e a janela brilha inteira.</p>`:''}<div class="tempos">${TEMPOS.map(([m,n])=>`<button data-min="${m}" class="${S.min==m?'on':''}"><b>${m}</b>min<small>${n}</small></button>`).join('')}</div><button class="bt" data-ler="${S.min}">${c.brasa?'Reacender':'Acender hoje'}</button>`}
    <div class="sem">${sem}</div></section>${sug}

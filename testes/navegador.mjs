@@ -24,6 +24,8 @@ for(const d of['02','03']){await p.clock.setFixedTime(new Date(`2027-01-${d}T08:
 assert.equal(Object.keys((await est()).dias).length,3);
 // o app fica aberto e o dia vira
 await p.clock.setFixedTime(new Date('2027-01-04T08:00:00-03:00'));await p.evaluate(()=>dispatchEvent(new Event('visibilitychange')));assert.match(await tx(),/Acender hoje/);await foto('hoje');
+// o fundo de Hoje muda com a hora e abre sem internet
+for(const[h,k]of[['06','aurora'],['12','dia'],['17','tarde'],['22','noite']]){await p.clock.setFixedTime(new Date(`2027-01-04T${h}:00:00-03:00`));await p.reload();await p.waitForFunction(k=>{const i=document.querySelector('.fundo');return i?.src.endsWith(`fundo-${k}.webp`)&&i.complete&&i.naturalWidth>0},k);await foto('fundo-'+k)}
 // falta: o azeite segura dois dias, no terceiro vira brasa, e ler reacende
 await p.clock.setFixedTime(new Date('2027-01-06T08:00:00-03:00'));await p.reload();await p.waitForSelector('[data-ler]');assert.doesNotMatch(await tx(),/brasa/);
 await p.clock.setFixedTime(new Date('2027-01-07T08:00:00-03:00'));await p.reload();await p.waitForSelector('[data-ler]');assert.match(await tx(),/Virei brasa/);await foto('brasa');await cl('[data-ler]');await p.waitForSelector('.txt');await cl('[data-a=li]');await passaDes();await cl('[data-a=pular]');assert.match(await tx(),/Reacendeu/);await foto('reacendeu');await cl('[data-ir=cidade]');await foto('cidade');
