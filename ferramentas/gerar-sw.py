@@ -1,7 +1,7 @@
 """Gera o sw.js. Rode sempre que mudar qualquer arquivo do app: python3 ferramentas/gerar-sw.py"""
 import glob,hashlib,json,os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
-arqs=sorted(['index.html','dados.js','pavio.js','pavio.css','manifest.webmanifest']+[a.replace(os.sep,'/') for p in('img/*','texto/*','fontes/*','icones/*') for a in glob.glob(p)])
+arqs=sorted(['index.html','dados.js','base.js','desenho.js','telas.js','app.js','pavio.css','manifest.webmanifest']+[a.replace(os.sep,'/') for p in('img/*','texto/*','fontes/*','icones/*') for a in glob.glob(p)])
 h=hashlib.sha256()
 for a in arqs:h.update(a.encode()+open(a,'rb').read())
 open('sw.js','w',newline='\n').write("""/* gerado por ferramentas/gerar-sw.py: não edite à mão */
